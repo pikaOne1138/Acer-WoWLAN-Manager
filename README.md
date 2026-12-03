@@ -1,25 +1,27 @@
 # Acer WoWLAN Manager
 
-在 **Acer Nitro N50-620（BIOS R01-A4）** 啟用 UEFI 的 **Wake on WLAN and BT Enable**。已在搭載 Intel AX201 的測試機上驗證 S3 無線喚醒。
+English · [繁體中文](README.zh-TW.md)
 
-## 功能
+Enables the UEFI **Wake on WLAN and BT Enable** setting on the **Acer Nitro N50-620 with BIOS R01-A4**. Wake on WLAN (WoWLAN) from S3 sleep was verified on a test system with an Intel AX201 adapter.
 
-| 指令 | 功能 |
+## Commands
+
+| Action | Function |
 | --- | --- |
-| `Status` | 查詢 WoWLAN 與 DeepSx 設定。 |
-| `Enable` | 備份 UEFI 變數，確認後啟用 WoWLAN 並驗證寫入結果。 |
-| `Verify` | 檢查重開機後 WoWLAN 是否仍啟用。 |
-| `Restore` | 從同一台機器的備份還原 WoWLAN 欄位。 |
+| `Status` | Show the current WoWLAN and DeepSx settings. |
+| `Enable` | Back up the UEFI variable, enable WoWLAN after confirmation, and verify the write. |
+| `Verify` | Check whether WoWLAN remains enabled after a reboot. |
+| `Restore` | Restore the WoWLAN setting from a backup made on the same PC. |
 
-## 使用方式
+## Usage
 
-在專案資料夾內，以系統管理員身分執行 Windows PowerShell。
+Open Windows PowerShell as administrator in the project folder. Run `Status` to inspect the settings, `Enable` to turn on WoWLAN, and `Verify` after rebooting. Use `Restore` when you need to revert the setting.
 
 ```powershell
 .\Acer-WoWLAN-Manager.ps1 -Action Status
 .\Acer-WoWLAN-Manager.ps1 -Action Enable
 .\Acer-WoWLAN-Manager.ps1 -Action Verify
-.\Acer-WoWLAN-Manager.ps1 -Action Restore -Backup '.\backups\<備份目錄>\metadata.json'
+.\Acer-WoWLAN-Manager.ps1 -Action Restore -Backup '.\backups\<backup-folder>\metadata.json'
 ```
 
-修改 UEFI NVRAM 可能造成無法開機。輸入 `WRITE` 前，請確認實體復原方式、將備份另存到另一台裝置，並在磁碟加密時備妥 BitLocker 復原金鑰。備份含機器 UUID，請私下保管。
+Changing UEFI NVRAM can prevent the PC from booting. Before typing `WRITE`, confirm you have a way to recover the PC in person, copy the backup to another device, and make sure you have the BitLocker recovery key if the system drive is encrypted. Keep your backup private because it contains the machine UUID.
