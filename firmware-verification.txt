@@ -1,0 +1,7 @@
+CAP SHA256 f7c59cdc7aacc97b79e7c9f9e02ba72aab53e4d03e6cb43a594e5ca61bda7430
+Decompressed SHA256 7c00121d7bb4d27e52cad619e7ea44b994fadb35d2abcda7c9bba7715a44ae64
+PchSetup 7 1729 bytes
+Wake on WLAN and BT Enable: QID=0x958, offset=0xe, default=0; Enable/Disable PCI Express Wireless LAN and Bluetooth to wake the system.
+DeepSx Wake on WLAN and BT Enable: QID=0x959, offset=0xf, default=0; Enable/Disable PCI Express Wireless LAN and Bluetooth to wake the system from DeepSx.
+CNVW: _ADR=0x00140003; _PRW returns GPRW(0x6D, 0x04); _DSW has empty body.
+PASS: static evidence only. Live NVRAM, electrical power, and wake behavior untested.
